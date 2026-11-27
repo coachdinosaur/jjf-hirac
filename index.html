@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JJF Frozen Foods — Interactive HIRAC Register</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #0f4c81;
+      --primary-hover: #0b3a63;
+      --primary-soft: #e0f2fe;
+      --safety-accent: #1d4ed8;
+      --health-accent: #0f766e;
+      --high-bg: #fee2e2;
+      --high-text: #b91c1c;
+      --high-border: #fca5a5;
+      --med-bg: #fef3c7;
+      --med-text: #b45309;
+      --med-border: #fcd34d;
+      --low-bg: #dcfce7;
+      --low-text: #15803d;
+      --low-border: #86efac;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0b2e4e 0%, #0f4c81 100%);
+      color: #fff;
+      padding: 18px 24px;
+      box-shadow: var(--shadow);
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn:hover { filter: brightness(0.96); }
+    .btn-primary { background: #0284c7; color: #fff; }
+    .btn-primary:hover { background: #0369a1; filter: none; }
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.2); filter: none; }
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; filter: none; }
+    .btn-sm { padding: 5px 9px; font-size: 0.78rem; }
+    .btn-icon {
+      padding: 5px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .btn-icon:hover { background: var(--surface-alt); color: var(--text); border-color: var(--border-strong); }
+    .btn-icon.delete:hover { background: var(--high-bg); color: var(--high-text); border-color: var(--high-border); }
+
+    /* Container */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label { font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-light); }
+    .kpi-value { font-size: 1.65rem; font-weight: 800; color: var(--text); }
+    .kpi-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .kpi-card.high { border-left: 4px solid #dc2626; }
+    .kpi-card.high .kpi-value { color: var(--high-text); }
+    .kpi-card.medium { border-left: 4px solid #d97706; }
+    .kpi-card.medium .kpi-value { color: var(--med-text); }
+    .kpi-card.low { border-left: 4px solid #16a34a; }
+    .kpi-card.low .kpi-value { color: var(--low-text); }
+    .kpi-card.total { border-left: 4px solid var(--primary); }
+
+    /* Tabs */
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .tabs {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 9px;
+      gap: 4px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-wrap {
+      flex: 1 1 240px;
+      position: relative;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12); }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      pointer-events: none;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip-label { font-size: 0.76rem; font-weight: 600; color: var(--text-light); margin-right: 2px; }
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .chip:hover { background: var(--surface-alt); }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip.active-high { background: var(--high-text); color: #fff; border-color: var(--high-text); }
+    .chip.active-med { background: var(--med-text); color: #fff; border-color: var(--med-text); }
+    .chip.active-low { background: var(--low-text); color: #fff; border-color: var(--low-text); }
+
+    .active-filter-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--primary-soft);
+      border: 1px solid #7dd3fc;
+      color: #0c4a6e;
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .active-filter-banner.show { display: flex; }
+
+    /* Table Card */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1080px;
+    }
+    table.compact { min-width: 820px; }
+    thead th {
+      background: #0f2942;
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 10px 10px;
+      text-align: left;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      vertical-align: middle;
+    }
+    thead tr.group-row th {
+      background: #1e3a5f;
+      text-align: center;
+      font-size: 0.74rem;
+      padding: 7px 10px;
+    }
+    tbody td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid #f1f5f9;
+      vertical-align: top;
+      font-size: 0.84rem;
+    }
+    tbody tr:hover { background: #f8fafc; }
+    tbody tr.section-divider td {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 8px 12px;
+    }
+    tbody tr.section-divider.safety td { background: #dbeafe; color: #1e3a8a; }
+    tbody tr.section-divider.health td { background: #ccfbf1; color: #115e59; }
+
+    .compact .col-controls { display: none; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .badge-high { background: var(--high-bg); color: var(--high-text); border: 1px solid var(--high-border); }
+    .badge-medium { background: var(--med-bg); color: var(--med-text); border: 1px solid var(--med-border); }
+    .badge-low { background: var(--low-bg); color: var(--low-text); border: 1px solid var(--low-border); }
+    .badge-safety { background: #dbeafe; color: #1d4ed8; }
+    .badge-health { background: #ccfbf1; color: #0f766e; }
+
+    .inline-select {
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .inline-select:focus { outline: none; border-color: var(--primary); }
+
+    .status-select {
+      padding: 4px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status-open { background: #fff7ed; color: #c2410c; border-color: #fdba74; }
+    .status-inprogress { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+    .status-closed { background: #f0fdf4; color: #15803d; border-color: #86efac; }
+
+    .action-btns {
+      display: flex;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    .hazard-title { font-weight: 600; color: var(--text); margin-bottom: 3px; }
+    .hazard-meta { font-size: 0.75rem; color: var(--text-light); }
+
+    /* Summary & Matrix View */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+    }
+    @media (max-width: 980px) {
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+    .card p.subtitle {
+      margin: 0 0 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .summary-table {
+      width: 100%;
+      min-width: 0;
+      border-collapse: collapse;
+    }
+    .summary-table th, .summary-table td {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.86rem;
+    }
+    .summary-table th { background: #0f2942; color: #fff; font-size: 0.78rem; }
+    .summary-table td:first-child { text-align: left; font-weight: 700; }
+    .summary-table tr.total-row td { background: #f1f5f9; font-weight: 800; }
+
+    /* 3x3 Matrix */
+    .matrix-table {
+      width: 100%;
+      min-width: 0;
+      border-collapse: separate;
+      border-spacing: 6px;
+    }
+    .matrix-table th {
+      background: #f1f5f9;
+      color: var(--text);
+      font-size: 0.78rem;
+      padding: 8px;
+      border-radius: 6px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .matrix-cell {
+      padding: 14px 10px;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+      border: 2px solid transparent;
+    }
+    .matrix-cell:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      border-color: var(--primary);
+    }
+    .matrix-cell.m-high { background: var(--high-bg); color: var(--high-text); }
+    .matrix-cell.m-med { background: var(--med-bg); color: var(--med-text); }
+    .matrix-cell.m-low { background: var(--low-bg); color: var(--low-text); }
+    .matrix-score { font-size: 0.92rem; font-weight: 800; }
+    .matrix-count {
+      margin-top: 4px;
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h3 { margin: 0; font-size: 1.05rem; color: var(--primary); }
+    .modal-body { padding: 18px 20px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .form-group textarea { min-height: 66px; resize: vertical; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+    .risk-preview-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      grid-column: 1 / -1;
+    }
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--surface-alt);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 1200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-light);
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; font-size: 11px; }
+      .topbar { background: #0f4c81 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 10px 14px; }
+      .topbar-actions, .nav-row, .filter-bar, .action-btns, .col-actions, .btn { display: none !important; }
+      .container { padding: 10px 0; max-width: 100%; }
+      .table-card, .card { box-shadow: none; border: 1px solid #cbd5e1; }
+      table { min-width: 0; }
+      .compact .col-controls { display: table-cell !important; }
+      select { border: none; appearance: none; -webkit-appearance: none; background: transparent; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>JJF FROZEN FOODS — HIRAC REGISTER</h1>
+        <p>Cold Storage &amp; Receiving Operations &nbsp;|&nbsp; DOLE DO 252-25 &amp; NMIS Aligned &nbsp;|&nbsp; Risk = Probability × Severity (1–2 LOW, 3–4 MEDIUM, 6–9 HIGH)</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-primary" id="btnAddHazard">+ Add Hazard</button>
+        <button class="btn btn-ghost-light" id="btnExportCSV">Export CSV</button>
+        <button class="btn btn-ghost-light" id="btnExportJSON">Export JSON</button>
+        <button class="btn btn-ghost-light" id="btnImportJSON">Import JSON</button>
+        <input type="file" id="fileImportJSON" accept=".json,application/json" style="display:none" />
+        <button class="btn btn-ghost-light" id="btnPrint">Print / PDF</button>
+        <button class="btn btn-ghost-light" id="btnReset" title="Restore original 13 HIRAC items">Reset Default</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Cards -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- View Tabs & Compact Toggle -->
+    <div class="nav-row">
+      <div class="tabs">
+        <button class="tab-btn active" data-view="worksheet">HIRAC Worksheet</button>
+        <button class="tab-btn" data-view="summary">Risk Summary &amp; 3×3 Matrix</button>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;" id="worksheetControls">
+        <button class="btn btn-outline btn-sm" id="btnToggleCompact">View: Detailed</button>
+      </div>
+    </div>
+
+    <!-- Matrix Cell Filter Banner -->
+    <div class="active-filter-banner" id="matrixFilterBanner">
+      <span id="matrixFilterText"></span>
+      <button class="btn btn-outline btn-sm" id="btnClearMatrixFilter">Clear Matrix Filter</button>
+    </div>
+
+    <!-- WORKSHEET VIEW -->
+    <section id="viewWorksheet">
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search area, hazard, effect, controls, PPE, due date..." />
+        </div>
+        <div class="chip-group" id="catFilters">
+          <span class="chip-label">Category:</span>
+          <button class="chip active" data-cat="ALL">All</button>
+          <button class="chip" data-cat="Safety">Safety</button>
+          <button class="chip" data-cat="Health">Health</button>
+        </div>
+        <div class="chip-group" id="riskFilters">
+          <span class="chip-label">Risk:</span>
+          <button class="chip active" data-risk="ALL">All</button>
+          <button class="chip" data-risk="HIGH">HIGH</button>
+          <button class="chip" data-risk="MEDIUM">MEDIUM</button>
+          <button class="chip" data-risk="LOW">LOW</button>
+        </div>
+        <div class="chip-group" id="statusFilters">
+          <span class="chip-label">Status:</span>
+          <button class="chip active" data-status="ALL">All</button>
+          <button class="chip" data-status="Open">Open</button>
+          <button class="chip" data-status="In Progress">In Progress</button>
+          <button class="chip" data-status="Closed">Closed</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table id="hiracTable">
+            <thead>
+              <tr class="group-row">
+                <th colspan="2">Work Activity / Area</th>
+                <th colspan="2">1. Hazard Identification</th>
+                <th colspan="3">2. Risk Analysis / Evaluation</th>
+                <th colspan="3" class="col-controls">3. Control Determination</th>
+                <th colspan="3">Tracking &amp; Actions</th>
+              </tr>
+              <tr>
+                <th style="width:46px">#</th>
+                <th style="width:140px">Area / Activity</th>
+                <th style="width:210px">Identified Hazard</th>
+                <th style="width:170px">Possible Hazard Effects</th>
+                <th style="width:68px">Prob (P)</th>
+                <th style="width:68px">Sev (S)</th>
+                <th style="width:92px">Risk</th>
+                <th class="col-controls" style="width:190px">Engineering</th>
+                <th class="col-controls" style="width:200px">Administrative</th>
+                <th class="col-controls" style="width:150px">PPE</th>
+                <th style="width:110px">Due Date</th>
+                <th style="width:112px">Status</th>
+                <th class="col-actions" style="width:105px">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="hiracTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY & MATRIX VIEW -->
+    <section id="viewSummary" style="display:none;">
+      <div class="summary-grid">
+        <div class="card">
+          <h2>HIRAC Risk Summary Breakdown</h2>
+          <p class="subtitle">Live totals mirroring the Excel Risk Summary tab across Safety and Health hazards.</p>
+          <table class="summary-table" id="summaryTable">
+            <thead>
+              <tr>
+                <th>Risk Level</th>
+                <th>Safety Hazards</th>
+                <th>Health Hazards</th>
+                <th>Total Hazards</th>
+                <th>% of Total</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>Interactive 3×3 Risk Matrix (Score = P × S)</h2>
+          <p class="subtitle">Click any matrix cell to filter the HIRAC Worksheet to matching hazards.</p>
+          <table class="matrix-table" id="matrixTable">
+            <thead>
+              <tr>
+                <th>Probability \ Severity</th>
+                <th>1 — Minor<br /><small>(First Aid)</small></th>
+                <th>2 — Moderate<br /><small>(Lost Time)</small></th>
+                <th>3 — Severe<br /><small>(Fatal / Major)</small></th>
+              </tr>
+            </thead>
+            <tbody id="matrixTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADD / EDIT MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Hazard</h3>
+        <button class="btn-icon" id="btnCloseModal" aria-label="Close">✕</button>
+      </div>
+      <form id="hazardForm">
+        <div class="modal-body">
+          <input type="hidden" id="fieldId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fieldCategory">Category</label>
+              <select id="fieldCategory" required>
+                <option value="Safety">Safety Hazard</option>
+                <option value="Health">Health Hazard</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fieldArea">Area / Activity</label>
+              <input type="text" id="fieldArea" placeholder="e.g., Cold Rooms (R1–R3)" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="fieldHazard">Identified Hazard</label>
+              <textarea id="fieldHazard" placeholder="Describe the hazard clearly..." required></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label for="fieldEffects">Possible Hazard Effects</label>
+              <textarea id="fieldEffects" placeholder="Potential injuries, illnesses, or operational impacts..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="fieldProb">Probability / Likelihood (1–3)</label>
+              <select id="fieldProb" required>
+                <option value="1">1 — Unlikely (Rare)</option>
+                <option value="2">2 — Possible (Occasional)</option>
+                <option value="3">3 — Likely (Frequent)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fieldSev">Severity (1–3)</label>
+              <select id="fieldSev" required>
+                <option value="1">1 — Minor (First Aid)</option>
+                <option value="2">2 — Moderate (Lost Time)</option>
+                <option value="3">3 — Severe (Fatal / Major)</option>
+              </select>
+            </div>
+
+            <div class="risk-preview-box">
+              <div>
+                <strong>Calculated Risk Rating:</strong>
+                <span id="modalRiskScore" style="margin-left:6px; color:var(--text-muted);">Score: 4</span>
+              </div>
+              <span id="modalRiskBadge" class="badge badge-medium">MEDIUM</span>
+            </div>
+
+            <div class="form-group full">
+              <label for="fieldEngineering">Engineering Controls</label>
+              <textarea id="fieldEngineering" placeholder="Physical barriers, ventilation, guards, alarms..."></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label for="fieldAdmin">Administrative Controls</label>
+              <textarea id="fieldAdmin" placeholder="SOPs, training, signage, rotations, inspections..."></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label for="fieldPPE">Personal Protective Equipment (PPE)</label>
+              <input type="text" id="fieldPPE" placeholder="e.g., Freezer-rated grip gloves, steel-toe boots" />
+            </div>
+
+            <div class="form-group">
+              <label for="fieldDueDate">Due Date / Target Timeline</label>
+              <input type="text" id="fieldDueDate" placeholder="e.g., Within 1 week" />
+            </div>
+            <div class="form-group">
+              <label for="fieldStatus">Implementation Status</label>
+              <select id="fieldStatus">
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Hazard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "jjf_frozen_foods_hirac_v3";
+
+    const DEFAULT_DATA = [
+      // SAFETY HAZARDS (6)
+      {
+        id: "S-1",
+        category: "Safety",
+        area: "Ante Room / Dock / R1–R3",
+        hazard: "Slippery floors (condensation, damp mopping, frozen drips)",
+        effects: "Slips, trips, falls, fractures, forklift skids",
+        prob: 3,
+        sev: 2,
+        engineering: "Absorbent doorway mats, non-slip strips, intact PVC strip curtains",
+        admin: "Dry-mop ante room immediately; dry-scrape frost inside R1–R3 (no wet mopping)",
+        ppe: "Slip-resistant safety boots",
+        dueDate: "Within 1 week",
+        status: "Open"
+      },
+      {
+        id: "S-2",
+        category: "Safety",
+        area: "Ante Room / Dock / Yard",
+        hazard: "Forklift & delivery truck movement (fog, curtain blind spots, dock edge)",
+        effects: "Collisions, struck-by/crush injuries, forklift dock fall-off",
+        prob: 2,
+        sev: 3,
+        engineering: "Painted pedestrian/forklift lanes, convex mirrors, wheel chocks",
+        admin: "Sound horn at PVC curtains, driver key-drop rule, certified operators only",
+        ppe: "High-visibility vest, steel-toe safety shoes",
+        dueDate: "Within 2–4 weeks",
+        status: "Open"
+      },
+      {
+        id: "S-3",
+        category: "Safety",
+        area: "Cold Rooms (R1–R3)",
+        hazard: "Freezer room entrapment (heavy insulated doors at -18°C)",
+        effects: "Severe hypothermia, frostbite, fatality",
+        prob: 1,
+        sev: 3,
+        engineering: "Glow-in-the-dark interior panic release bar, audible entrapment alarm",
+        admin: "Daily alarm/latch check, buddy system or R1–R3 entry/exit log",
+        ppe: "Thermal suit, insulated gloves",
+        dueDate: "Within 1 week",
+        status: "Open"
+      },
+      {
+        id: "S-4",
+        category: "Safety",
+        area: "Cold Rooms / Dock",
+        hazard: "Unstable or over-stacked meat pallets",
+        effects: "Falling 20–25 kg cartons, head or crush injuries",
+        prob: 2,
+        sev: 2,
+        engineering: "Intact HDPE pallets, rack stoppers/guards",
+        admin: "Cap stacking heights, wrap pallets tightly, remove damaged pallets immediately",
+        ppe: "Steel-toe safety shoes",
+        dueDate: "Within 2 weeks",
+        status: "Open"
+      },
+      {
+        id: "S-5",
+        category: "Safety",
+        area: "Whole Facility",
+        hazard: "Electrical moisture exposure & fire/exit obstruction risks",
+        effects: "Electrocution, electrical fire, trapped staff during fire",
+        prob: 2,
+        sev: 3,
+        engineering: "Moisture-sealed cold-room wiring, fire extinguishers, clear exit signs",
+        admin: "Maintain safe office power-strip loads, keep emergency exits clear of stored boxes, and conduct routine inspections",
+        ppe: "Insulated tools/gloves (for maintenance)",
+        dueDate: "Within 2–4 weeks",
+        status: "Open"
+      },
+      {
+        id: "S-6",
+        category: "Safety",
+        area: "Office / Dock Interface",
+        hazard: "Unseparated office-to-dock traffic & unverified visitors",
+        effects: "Pedestrian-forklift collision, unauthorized yard entry",
+        prob: 2,
+        sev: 2,
+        engineering: "Driver pass-through window, physical walkway barrier",
+        admin: "Keep drivers out of forklift lanes, require visible company ID checks at dock",
+        ppe: "Clip-on/breakaway ID, high-vis vest & closed-toe shoes on dock",
+        dueDate: "Within 30 days",
+        status: "Open"
+      },
+      // HEALTH HAZARDS (7)
+      {
+        id: "H-1",
+        category: "Health",
+        area: "Cold Rooms (R1–R3)",
+        hazard: "Extreme cold (-18°C rooms) & direct hand contact with frozen cartons",
+        effects: "Frostbite, numb fingers, cold stress, hypothermia",
+        prob: 3,
+        sev: 2,
+        engineering: "Functional PVC strip curtains, warm-up break area",
+        admin: "Timed R1–R3 rotation/warm-up schedule, pre-shift gear compliance check",
+        ppe: "Freezer-rated grip gloves, thermal suit/jacket, headwear, insulated boots",
+        dueDate: "Within 1 week",
+        status: "Open"
+      },
+      {
+        id: "H-2",
+        category: "Health",
+        area: "Whole Facility",
+        hazard: "Temperature swings & respiratory pathogens (frequent colds)",
+        effects: "Frequent colds, flu, airway irritation, cross-infection",
+        prob: 3,
+        sev: 1,
+        engineering: "Proper ante-room/office ventilation, warm drinking water station",
+        admin: "Temporary light-duty reassignment or rest protocol for ill staff, periodic medical exams, NMIS hygiene/uniform checks",
+        ppe: "Face masks (when symptomatic), clean protective uniforms",
+        dueDate: "Within 2–4 weeks",
+        status: "Open"
+      },
+      {
+        id: "H-3",
+        category: "Health",
+        area: "Cold Rooms & Machinery",
+        hazard: "Refrigerant gas leak (Ammonia / synthetic coolant)",
+        effects: "Eye/skin chemical burns, lung injury, asphyxiation",
+        prob: 1,
+        sev: 3,
+        engineering: "Gas leak detectors linked to audible sirens, pipe barriers against forklifts",
+        admin: "Preventive refrigeration maintenance, upwind evacuation map & quarterly drills",
+        ppe: "Emergency respirators, goggles, chemical gloves (responders)",
+        dueDate: "Within 30–60 days",
+        status: "Open"
+      },
+      {
+        id: "H-4",
+        category: "Health",
+        area: "Dock Mouth & Yard",
+        hazard: "Delivery truck exhaust (CO) & compressor noise",
+        effects: "Headaches, dizziness, CO poisoning, hearing loss",
+        prob: 2,
+        sev: 2,
+        engineering: "Electric forklifts indoors, dock bay ventilation, acoustic barriers",
+        admin: "Strict no-idling rule at dock mouth, periodic air/noise monitoring",
+        ppe: "Earplugs or earmuffs near compressors",
+        dueDate: "Within 30 days",
+        status: "Open"
+      },
+      {
+        id: "H-5",
+        category: "Health",
+        area: "Cold Rooms / Dock / Office",
+        hazard: "Heavy manual lifting (20–25 kg cartons) & prolonged encoding posture",
+        effects: "Back/shoulder strain, wrist, neck, and eye fatigue",
+        prob: 3,
+        sev: 2,
+        engineering: "Pallet jacks/forklifts, ergonomic office chairs, eye-level monitors, proper lighting",
+        admin: "Enforce DOLE lifting limits (50 kg men / 25 kg women), team-lift rule for heavy boxes, safe-lifting training, scheduled screen/stretch breaks",
+        ppe: "High-grip freezer/work gloves",
+        dueDate: "Within 2–4 weeks",
+        status: "Open"
+      },
+      {
+        id: "H-6",
+        category: "Health",
+        area: "Admin & Receiving",
+        hazard: "Work-related psychosocial stress (high-pressure inventory reconciliation, fast-paced deadlines, and team communication gaps)",
+        effects: "Employee fatigue, turnover, and reduced focus leading to operational errors and safety incidents",
+        prob: 3,
+        sev: 2,
+        engineering: "Standardize two-person scale tare verification, Ti-Hi pallet counts, and 3–5 box staged spot-weighing to minimize weight variances",
+        admin: "Adopt DOLE DO 252-25 workplace mental health program, standardize clear inventory variance review procedures, encourage constructive team feedback, and conduct cross-training",
+        ppe: "N/A",
+        dueDate: "Within 30 days",
+        status: "Open"
+      },
+      {
+        id: "H-7",
+        category: "Health",
+        area: "Whole Facility",
+        hazard: "Emergency response readiness & workplace welfare upkeep",
+        effects: "Delayed first aid, dehydration, sanitation-related illness",
+        prob: 2,
+        sev: 2,
+        engineering: "Complete first-aid stations, potable drinking water, clean restrooms",
+        admin: "Designate trained First Aiders & Safety Officer, post emergency contacts/maps",
+        ppe: "Disposable first-aid gloves & masks",
+        dueDate: "Within 30 days",
+        status: "Open"
+      }
+    ];
+
+    // State
+    let hazards = loadData();
+    let state = {
+      view: "worksheet",
+      compact: false,
+      search: "",
+      category: "ALL",
+      risk: "ALL",
+      status: "ALL",
+      matrixFilter: null // { prob, sev }
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.warn("Could not read localStorage:", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(hazards));
+      } catch (e) {
+        console.warn("Could not save to localStorage:", e);
+      }
+    }
+
+    function calcRisk(prob, sev) {
+      const score = Number(prob) * Number(sev);
+      if (score >= 6) return { score, level: "HIGH" };
+      if (score >= 3) return { score, level: "MEDIUM" };
+      return { score, level: "LOW" };
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function getFilteredHazards() {
+      const q = state.search.trim().toLowerCase();
+      return hazards.filter(h => {
+        const { level } = calcRisk(h.prob, h.sev);
+        if (state.category !== "ALL" && h.category !== state.category) return false;
+        if (state.risk !== "ALL" && level !== state.risk) return false;
+        if (state.status !== "ALL" && h.status !== state.status) return false;
+        if (state.matrixFilter) {
+          if (Number(h.prob) !== state.matrixFilter.prob || Number(h.sev) !== state.matrixFilter.sev) {
+            return false;
+          }
+        }
+        if (q) {
+          const hay = [
+            h.category, h.area, h.hazard, h.effects,
+            h.engineering, h.admin, h.ppe, h.dueDate, h.status, level
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderKPIs() {
+      let high = 0, med = 0, low = 0, safety = 0, health = 0, closed = 0;
+      hazards.forEach(h => {
+        const { level } = calcRisk(h.prob, h.sev);
+        if (level === "HIGH") high++;
+        else if (level === "MEDIUM") med++;
+        else low++;
+        if (h.category === "Safety") safety++;
+        else health++;
+        if (h.status === "Closed") closed++;
+      });
+
+      const total = hazards.length;
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card total">
+          <div class="kpi-label">Total Hazards</div>
+          <div class="kpi-value">${total}</div>
+          <div class="kpi-sub">${safety} Safety &bull; ${health} Health</div>
+        </div>
+        <div class="kpi-card high">
+          <div class="kpi-label">High Risk (6–9)</div>
+          <div class="kpi-value">${high}</div>
+          <div class="kpi-sub">${total ? Math.round((high / total) * 100) : 0}% of register</div>
+        </div>
+        <div class="kpi-card medium">
+          <div class="kpi-label">Medium Risk (3–4)</div>
+          <div class="kpi-value">${med}</div>
+          <div class="kpi-sub">${total ? Math.round((med / total) * 100) : 0}% of register</div>
+        </div>
+        <div class="kpi-card low">
+          <div class="kpi-label">Low Risk (1–2)</div>
+          <div class="kpi-value">${low}</div>
+          <div class="kpi-sub">${total ? Math.round((low / total) * 100) : 0}% of register</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Controls Closed</div>
+          <div class="kpi-value">${closed} / ${total}</div>
+          <div class="kpi-sub">${total ? Math.round((closed / total) * 100) : 0}% completed</div>
+        </div>
+      `;
+    }
+
+    function renderWorksheet() {
+      const tbody = document.getElementById("hiracTbody");
+      const table = document.getElementById("hiracTable");
+      table.classList.toggle("compact", state.compact);
+
+      const banner = document.getElementById("matrixFilterBanner");
+      if (state.matrixFilter) {
+        const { score, level } = calcRisk(state.matrixFilter.prob, state.matrixFilter.sev);
+        document.getElementById("matrixFilterText").textContent =
+          `Filtered by 3×3 Matrix Cell: Probability ${state.matrixFilter.prob} × Severity ${state.matrixFilter.sev} = Score ${score} (${level})`;
+        banner.classList.add("show");
+      } else {
+        banner.classList.remove("show");
+      }
+
+      const filtered = getFilteredHazards();
+      if (!filtered.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="13" class="empty-state">
+              No hazards match the current filters. Try clearing your search or adding a new hazard.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const safetyItems = filtered.filter(h => h.category === "Safety");
+      const healthItems = filtered.filter(h => h.category === "Health");
+
+      let html = "";
+      const renderGroup = (label, cssClass, items) => {
+        if (!items.length) return;
+        html += `<tr class="section-divider ${cssClass}"><td colspan="13">${label} (${items.length})</td></tr>`;
+        items.forEach((h, idx) => {
+          const { score, level } = calcRisk(h.prob, h.sev);
+          const badgeClass = level === "HIGH" ? "badge-high" : level === "MEDIUM" ? "badge-medium" : "badge-low";
+          const statusClass = h.status === "Closed" ? "status-closed" : h.status === "In Progress" ? "status-inprogress" : "status-open";
+          html += `
+            <tr data-id="${esc(h.id)}">
+              <td style="font-weight:700; color:var(--text-muted); text-align:center;">${idx + 1}</td>
+              <td>
+                <div style="font-weight:600;">${esc(h.area)}</div>
+                <span class="badge ${h.category === "Safety" ? "badge-safety" : "badge-health"}" style="margin-top:4px;">${esc(h.category)}</span>
+              </td>
+              <td><div class="hazard-title">${esc(h.hazard)}</div></td>
+              <td>${esc(h.effects)}</td>
+              <td>
+                <select class="inline-select js-quick-prob" data-id="${esc(h.id)}" aria-label="Probability">
+                  <option value="1" ${Number(h.prob) === 1 ? "selected" : ""}>1</option>
+                  <option value="2" ${Number(h.prob) === 2 ? "selected" : ""}>2</option>
+                  <option value="3" ${Number(h.prob) === 3 ? "selected" : ""}>3</option>
+                </select>
+              </td>
+              <td>
+                <select class="inline-select js-quick-sev" data-id="${esc(h.id)}" aria-label="Severity">
+                  <option value="1" ${Number(h.sev) === 1 ? "selected" : ""}>1</option>
+                  <option value="2" ${Number(h.sev) === 2 ? "selected" : ""}>2</option>
+                  <option value="3" ${Number(h.sev) === 3 ? "selected" : ""}>3</option>
+                </select>
+              </td>
+              <td>
+                <span class="badge ${badgeClass}">${level} (${score})</span>
+              </td>
+              <td class="col-controls">${esc(h.engineering)}</td>
+              <td class="col-controls">${esc(h.admin)}</td>
+              <td class="col-controls">${esc(h.ppe)}</td>
+              <td>${esc(h.dueDate)}</td>
+              <td>
+                <select class="status-select ${statusClass} js-quick-status" data-id="${esc(h.id)}" aria-label="Status">
+                  <option value="Open" ${h.status === "Open" ? "selected" : ""}>Open</option>
+                  <option value="In Progress" ${h.status === "In Progress" ? "selected" : ""}>In Progress</option>
+                  <option value="Closed" ${h.status === "Closed" ? "selected" : ""}>Closed</option>
+                </select>
+              </td>
+              <td class="col-actions">
+                <div class="action-btns">
+                  <button class="btn-icon js-edit" data-id="${esc(h.id)}" title="Edit">✏️</button>
+                  <button class="btn-icon js-dup" data-id="${esc(h.id)}" title="Duplicate">⧉</button>
+                  <button class="btn-icon delete js-del" data-id="${esc(h.id)}" title="Delete">🗑️</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        });
+      };
+
+      renderGroup("Safety Hazards", "safety", safetyItems);
+      renderGroup("Health Hazards", "health", healthItems);
+      tbody.innerHTML = html;
+    }
+
+    function renderSummary() {
+      const levels = ["HIGH", "MEDIUM", "LOW"];
+      const counts = {
+        HIGH: { Safety: 0, Health: 0 },
+        MEDIUM: { Safety: 0, Health: 0 },
+        LOW: { Safety: 0, Health: 0 }
+      };
+      hazards.forEach(h => {
+        const { level } = calcRisk(h.prob, h.sev);
+        counts[level][h.category]++;
+      });
+
+      const totalSafety = hazards.filter(h => h.category === "Safety").length;
+      const totalHealth = hazards.filter(h => h.category === "Health").length;
+      const grandTotal = hazards.length;
+
+      let sHtml = "";
+      levels.forEach(lvl => {
+        const s = counts[lvl].Safety;
+        const he = counts[lvl].Health;
+        const tot = s + he;
+        const pct = grandTotal ? ((tot / grandTotal) * 100).toFixed(1) + "%" : "0.0%";
+        const badgeClass = lvl === "HIGH" ? "badge-high" : lvl === "MEDIUM" ? "badge-medium" : "badge-low";
+        sHtml += `
+          <tr>
+            <td><span class="badge ${badgeClass}">${lvl}</span></td>
+            <td>${s}</td>
+            <td>${he}</td>
+            <td><strong>${tot}</strong></td>
+            <td>${pct}</td>
+          </tr>
+        `;
+      });
+      sHtml += `
+        <tr class="total-row">
+          <td>TOTAL</td>
+          <td>${totalSafety}</td>
+          <td>${totalHealth}</td>
+          <td>${grandTotal}</td>
+          <td>${grandTotal ? "100.0%" : "0.0%"}</td>
+        </tr>
+      `;
+      document.getElementById("summaryTbody").innerHTML = sHtml;
+
+      // 3x3 Matrix
+      const probLabels = [
+        { p: 3, text: "3 — Likely<br><small>(Frequent)</small>" },
+        { p: 2, text: "2 — Possible<br><small>(Occasional)</small>" },
+        { p: 1, text: "1 — Unlikely<br><small>(Rare)</small>" }
+      ];
+
+      let mHtml = "";
+      probLabels.forEach(row => {
+        mHtml += `<tr><th>${row.text}</th>`;
+        [1, 2, 3].forEach(s => {
+          const { score, level } = calcRisk(row.p, s);
+          const count = hazards.filter(h => Number(h.prob) === row.p && Number(h.sev) === s).length;
+          const cls = level === "HIGH" ? "m-high" : level === "MEDIUM" ? "m-med" : "m-low";
+          mHtml += `
+            <td class="matrix-cell ${cls} js-matrix-cell" data-prob="${row.p}" data-sev="${s}">
+              <div class="matrix-score">${score} — ${level}</div>
+              <div class="matrix-count">${count} hazard${count === 1 ? "" : "s"}</div>
+            </td>
+          `;
+        });
+        mHtml += `</tr>`;
+      });
+      document.getElementById("matrixTbody").innerHTML = mHtml;
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderWorksheet();
+      renderSummary();
+    }
+
+    // Modal Logic
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const form = document.getElementById("hazardForm");
+
+    function updateModalRiskPreview() {
+      const p = document.getElementById("fieldProb").value;
+      const s = document.getElementById("fieldSev").value;
+      const { score, level } = calcRisk(p, s);
+      document.getElementById("modalRiskScore").textContent = `Score: ${score} (${p} × ${s})`;
+      const badge = document.getElementById("modalRiskBadge");
+      badge.textContent = level;
+      badge.className = "badge " + (level === "HIGH" ? "badge-high" : level === "MEDIUM" ? "badge-medium" : "badge-low");
+    }
+
+    function openModal(item = null) {
+      if (item) {
+        document.getElementById("modalTitle").textContent = "Edit Hazard";
+        document.getElementById("fieldId").value = item.id;
+        document.getElementById("fieldCategory").value = item.category;
+        document.getElementById("fieldArea").value = item.area;
+        document.getElementById("fieldHazard").value = item.hazard;
+        document.getElementById("fieldEffects").value = item.effects;
+        document.getElementById("fieldProb").value = item.prob;
+        document.getElementById("fieldSev").value = item.sev;
+        document.getElementById("fieldEngineering").value = item.engineering;
+        document.getElementById("fieldAdmin").value = item.admin;
+        document.getElementById("fieldPPE").value = item.ppe;
+        document.getElementById("fieldDueDate").value = item.dueDate;
+        document.getElementById("fieldStatus").value = item.status || "Open";
+      } else {
+        document.getElementById("modalTitle").textContent = "Add New Hazard";
+        form.reset();
+        document.getElementById("fieldId").value = "";
+        document.getElementById("fieldProb").value = "2";
+        document.getElementById("fieldSev").value = "2";
+        document.getElementById("fieldStatus").value = "Open";
+      }
+      updateModalRiskPreview();
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("fieldProb").addEventListener("change", updateModalRiskPreview);
+    document.getElementById("fieldSev").addEventListener("change", updateModalRiskPreview);
+    document.getElementById("btnAddHazard").addEventListener("click", () => openModal());
+    document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+    document.getElementById("btnCancelModal").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const id = document.getElementById("fieldId").value;
+      const payload = {
+        id: id || "H-" + Date.now(),
+        category: document.getElementById("fieldCategory").value,
+        area: document.getElementById("fieldArea").value.trim(),
+        hazard: document.getElementById("fieldHazard").value.trim(),
+        effects: document.getElementById("fieldEffects").value.trim(),
+        prob: Number(document.getElementById("fieldProb").value),
+        sev: Number(document.getElementById("fieldSev").value),
+        engineering: document.getElementById("fieldEngineering").value.trim(),
+        admin: document.getElementById("fieldAdmin").value.trim(),
+        ppe: document.getElementById("fieldPPE").value.trim() || "N/A",
+        dueDate: document.getElementById("fieldDueDate").value.trim(),
+        status: document.getElementById("fieldStatus").value
+      };
+
+      if (id) {
+        const idx = hazards.findIndex(h => h.id === id);
+        if (idx !== -1) hazards[idx] = payload;
+        showToast("Hazard updated");
+      } else {
+        hazards.push(payload);
+        showToast("New hazard added");
+      }
+      saveData();
+      closeModal();
+      renderAll();
+    });
+
+    // Table delegated events
+    document.getElementById("hiracTbody").addEventListener("change", e => {
+      const id = e.target.dataset.id;
+      const item = hazards.find(h => h.id === id);
+      if (!item) return;
+      if (e.target.classList.contains("js-quick-prob")) {
+        item.prob = Number(e.target.value);
+        saveData();
+        renderAll();
+        showToast("Probability updated");
+      } else if (e.target.classList.contains("js-quick-sev")) {
+        item.sev = Number(e.target.value);
+        saveData();
+        renderAll();
+        showToast("Severity updated");
+      } else if (e.target.classList.contains("js-quick-status")) {
+        item.status = e.target.value;
+        saveData();
+        renderAll();
+        showToast(`Status set to ${item.status}`);
+      }
+    });
+
+    document.getElementById("hiracTbody").addEventListener("click", e => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const item = hazards.find(h => h.id === id);
+      if (!item) return;
+
+      if (btn.classList.contains("js-edit")) {
+        openModal(item);
+      } else if (btn.classList.contains("js-dup")) {
+        const copy = { ...item, id: "H-" + Date.now(), hazard: item.hazard + " (Copy)" };
+        const idx = hazards.findIndex(h => h.id === id);
+        hazards.splice(idx + 1, 0, copy);
+        saveData();
+        renderAll();
+        showToast("Hazard duplicated");
+      } else if (btn.classList.contains("js-del")) {
+        if (confirm(`Delete hazard "${item.hazard}"?`)) {
+          hazards = hazards.filter(h => h.id !== id);
+          saveData();
+          renderAll();
+          showToast("Hazard deleted");
+        }
+      }
+    });
+
+    // Matrix click -> jump to worksheet filtered
+    document.getElementById("matrixTbody").addEventListener("click", e => {
+      const cell = e.target.closest(".js-matrix-cell");
+      if (!cell) return;
+      state.matrixFilter = {
+        prob: Number(cell.dataset.prob),
+        sev: Number(cell.dataset.sev)
+      };
+      switchView("worksheet");
+      renderAll();
+    });
+
+    document.getElementById("btnClearMatrixFilter").addEventListener("click", () => {
+      state.matrixFilter = null;
+      renderAll();
+    });
+
+    // Tabs
+    function switchView(view) {
+      state.view = view;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+      document.getElementById("viewWorksheet").style.display = view === "worksheet" ? "block" : "none";
+      document.getElementById("viewSummary").style.display = view === "summary" ? "block" : "none";
+      document.getElementById("worksheetControls").style.display = view === "worksheet" ? "flex" : "none";
+    }
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    // Compact toggle
+    document.getElementById("btnToggleCompact").addEventListener("click", e => {
+      state.compact = !state.compact;
+      e.target.textContent = state.compact ? "View: Compact" : "View: Detailed";
+      renderWorksheet();
+    });
+
+    // Search & Filter Chips
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderWorksheet();
+    });
+
+    document.getElementById("catFilters").addEventListener("click", e => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      state.category = chip.dataset.cat;
+      document.querySelectorAll("#catFilters .chip").forEach(c => c.classList.toggle("active", c === chip));
+      renderWorksheet();
+    });
+
+    document.getElementById("riskFilters").addEventListener("click", e => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      state.risk = chip.dataset.risk;
+      document.querySelectorAll("#riskFilters .chip").forEach(c => {
+        c.className = "chip";
+        if (c === chip) {
+          if (state.risk === "HIGH") c.classList.add("active-high");
+          else if (state.risk === "MEDIUM") c.classList.add("active-med");
+          else if (state.risk === "LOW") c.classList.add("active-low");
+          else c.classList.add("active");
+        }
+      });
+      renderWorksheet();
+    });
+
+    document.getElementById("statusFilters").addEventListener("click", e => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      state.status = chip.dataset.status;
+      document.querySelectorAll("#statusFilters .chip").forEach(c => c.classList.toggle("active", c === chip));
+      renderWorksheet();
+    });
+
+    // Export CSV (UTF-8 BOM for Excel)
+    document.getElementById("btnExportCSV").addEventListener("click", () => {
+      const headers = [
+        "Category", "Area / Activity", "Identified Hazard", "Possible Hazard Effects",
+        "Probability", "Severity", "Risk Score", "Risk Level",
+        "Engineering Controls", "Administrative Controls", "PPE", "Due Date", "Status"
+      ];
+      const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = hazards.map(h => {
+        const { score, level } = calcRisk(h.prob, h.sev);
+        return [
+          h.category, h.area, h.hazard, h.effects,
+          h.prob, h.sev, score, level,
+          h.engineering, h.admin, h.ppe, h.dueDate, h.status
+        ].map(csvCell).join(",");
+      });
+      const csv = "\uFEFF" + headers.map(csvCell).join(",") + "\n" + rows.join("\n");
+      downloadBlob(csv, "JJF_Frozen_Foods_HIRAC.csv", "text/csv;charset=utf-8;");
+      showToast("CSV exported");
+    });
+
+    // Export JSON
+    document.getElementById("btnExportJSON").addEventListener("click", () => {
+      const json = JSON.stringify(hazards, null, 2);
+      downloadBlob(json, "JJF_Frozen_Foods_HIRAC.json", "application/json");
+      showToast("JSON exported");
+    });
+
+    // Import JSON
+    document.getElementById("btnImportJSON").addEventListener("click", () => {
+      document.getElementById("fileImportJSON").click();
+    });
+    document.getElementById("fileImportJSON").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed)) throw new Error("Invalid format");
+          hazards = parsed.map((h, i) => ({
+            id: h.id || "IMP-" + Date.now() + "-" + i,
+            category: h.category === "Health" ? "Health" : "Safety",
+            area: h.area || "",
+            hazard: h.hazard || "",
+            effects: h.effects || "",
+            prob: Math.min(3, Math.max(1, Number(h.prob) || 1)),
+            sev: Math.min(3, Math.max(1, Number(h.sev) || 1)),
+            engineering: h.engineering || "",
+            admin: h.admin || "",
+            ppe: h.ppe || "N/A",
+            dueDate: h.dueDate || "",
+            status: ["Open", "In Progress", "Closed"].includes(h.status) ? h.status : "Open"
+          }));
+          saveData();
+          renderAll();
+          showToast(`Imported ${hazards.length} hazards`);
+        } catch (err) {
+          alert("Could not import JSON file. Please ensure it is a valid HIRAC JSON export.");
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    // Print
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+    // Reset Default
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (confirm("Reset all changes and restore the original 13 JJF Frozen Foods HIRAC items?")) {
+        hazards = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        state.matrixFilter = null;
+        saveData();
+        renderAll();
+        showToast("Restored default HIRAC data");
+      }
+    });
+
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
